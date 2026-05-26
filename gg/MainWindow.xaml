@@ -1,0 +1,25 @@
+﻿<Window x:Class="gg.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:gg"
+        mc:Ignorable="d"
+        Title="Окно авторизации" Height="450" Width="800">
+    <Grid>
+
+        <StackPanel Orientation="Vertical" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" Width="200">
+            <TextBlock Text="Логин" Margin="0 5"/>
+            <TextBox x:Name="tbLogin" TextAlignment="Center" Margin="0 5"/>
+            <TextBlock Text="Пароль"  Margin="0 5"/>
+            <PasswordBox x:Name="pbPassword" Margin="0 5"/>
+
+            <Button x:Name="btnLogin" Content="Войти" Click="btnLogin_Click"  Margin="0 5"/>
+
+            <TextBlock Text="Войти как гость" FontSize="15"  Margin="0 5"
+                       TextDecorations="Underline" Foreground="Green" MouseDown="TextBlock_MouseDown"/>
+        </StackPanel>
+         
+        
+    </Grid>
+</Window>

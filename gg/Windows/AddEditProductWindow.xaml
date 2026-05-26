@@ -1,0 +1,67 @@
+﻿<Window x:Class="gg.Windows.AddEditProductWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:gg.Windows"
+        mc:Ignorable="d"
+        Title="Создание и редактирование товаров" Height="500" Width="900">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="100" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Grid.Row="1" >
+            <Button x:Name="btnCancel" Content="Отмена" Margin="5 10" Click="btnCancel_Click" />
+            <Button x:Name="btnSave" Content="Сохранить" Margin="5 10" Click="btnSave_Click" />
+        </StackPanel>
+
+        <Border Grid.Row="0" Margin="10">
+            <StackPanel Orientation="Horizontal" >
+                <Image x:Name="imgPhoto" Width="200" Height="300">
+                    <Image.Source>
+                        <Binding Path="photo">
+                            <Binding.TargetNullValue >
+                                <BitmapImage UriSource="/Photos/picture.png"/>
+                            </Binding.TargetNullValue>
+                        </Binding> 
+                    </Image.Source>
+                </Image>
+
+                <StackPanel Orientation="Vertical" Margin="10">
+                    <TextBlock Text="Путь к фото" />
+                    <TextBox x:Name="tbPhoto" Width="200" />
+                    <TextBlock Text="Название" />
+                    <TextBox x:Name="tbName" Width="200" />
+                    <TextBlock Text="Описание" />
+                    <TextBox x:Name="tbDescription" Width="200" Height="200" TextWrapping="Wrap"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Vertical" Margin="10">
+                    <TextBlock Text="Поставщик" />
+                    <ComboBox x:Name="cmbDealer" Width="200" 
+                              DisplayMemberPath="name" SelectedValuePath="id" />
+                    <TextBlock Text="Производитель" />
+                    <ComboBox x:Name="cmbProducer" Width="200" 
+                              DisplayMemberPath="name" SelectedValuePath="id" />
+                    <TextBlock Text="Категория" />
+                    <ComboBox x:Name="cmbCategory" Width="200" 
+                              DisplayMemberPath="name" SelectedValuePath="id" />
+                </StackPanel>
+
+                <StackPanel Orientation="Vertical" Margin="10">
+                    <TextBlock Text="Цена" />
+                    <TextBox x:Name="tbPrice" Width="200" />
+                    <TextBlock Text="Ед. измерения" />
+                    <ComboBox x:Name="cmbUnit" Width="200" 
+                            DisplayMemberPath="name" SelectedValuePath="id" />
+                    <TextBlock Text="Остаток" />
+                    <TextBox x:Name="tbStock" Width="200" />
+                    <TextBlock Text="Скидка" />
+                    <TextBox x:Name="tbDiscount" Width="200" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
